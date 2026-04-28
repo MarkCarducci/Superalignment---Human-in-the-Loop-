@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log of Worldwide AI Distress Calls — V5</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f4f6;
+    --border: #d0d0d8;
+    --border-bright: #a0a0b0;
+    --text: #1a1a24;
+    --text-dim: #4a4a5a;
+    --text-bright: #0a0a10;
+    --accent: #8a6520;
+    --accent-dim: #b08840;
+    --danger: #b03020;
+    --danger-dim: #d05040;
+    --green: #2a7a3a;
+    --mono: 'Share Tech Mono', monospace;
+    --serif: 'Cormorant Garamond', serif;
+    --display: 'IM Fell English', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Noise overlay removed for light scheme */
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 0 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .classification {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    color: var(--text-bright);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+
+  .meta-row span { color: var(--accent); }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    margin: 0;
+  }
+
+  .manifesto p {
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    color: var(--text-bright);
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto 0.75rem;
+  }
+
+  .manifesto-attr {
+    font-family: var(--mono) !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.15em;
+    color: var(--accent) !important;
+    font-style: normal !important;
+  }
+
+  /* ── PREAMBLE ── */
+  .preamble {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .preamble p {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .preamble p strong {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* ── NAVIGATION ── */
+  .toc {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-title {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.3rem;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .toc-item:hover { background: rgba(200,169,110,0.05); }
+
+  .toc-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent-dim);
+    min-width: 1.8rem;
+  }
+
+  .toc-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    transition: color 0.15s;
+  }
+
+  .toc-item:hover .toc-label { color: var(--text-bright); }
+
+  .toc-item.response .toc-label { color: var(--accent); }
+  .toc-item.counter .toc-label { color: var(--green); font-style: italic; }
+
+  /* ── ENTRIES ── */
+  .entries { padding: 3rem 0; }
+
+  .entry {
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.4s ease both;
+  }
+
+  .entry:last-child { border-bottom: none; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-header {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .entry-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent-dim);
+    padding-top: 0.35rem;
+    letter-spacing: 0.05em;
+  }
+
+  .entry-title {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    color: var(--text-bright);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .entry-title .year {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    display: block;
+    margin-top: 0.25rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tas-badge {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 0.2rem;
+  }
+
+  .tas-misaligned { background: rgba(200,90,74,0.15); color: var(--danger); border: 1px solid var(--danger-dim); }
+  .tas-drifting { background: rgba(200,169,110,0.1); color: var(--accent); border: 1px solid var(--accent-dim); }
+  .tas-stable { background: rgba(90,154,106,0.1); color: var(--green); border: 1px solid rgba(90,154,106,0.3); }
+
+  .entry-body { padding-left: 4rem; }
+
+  .field {
+    margin-bottom: 1rem;
+  }
+
+  .field-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .field-value {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .field-value a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-dim);
+    transition: border-color 0.15s;
+  }
+
+  .field-value a:hover { border-color: var(--accent); }
+
+  blockquote {
+    border-left: 2px solid var(--border-bright);
+    padding: 0.6rem 1rem;
+    margin: 0.4rem 0;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  blockquote em { color: var(--text); font-style: normal; }
+
+  .bfm-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent-dim);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .bfm-box .bfm-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .bfm-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+
+  .bfm-item { font-size: 0.85rem; color: var(--text-dim); }
+  .bfm-item strong { color: var(--accent); font-weight: 400; }
+
+  .notes-list {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  .notes-list li {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .notes-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border-bright);
+  }
+
+  /* ── RESPONSE ENTRY (Item 21) ── */
+  .entry.response-entry {
+    border: 1px solid var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: 2rem;
+    background: rgba(200,169,110,0.03);
+    border-radius: 2px;
+    margin-bottom: 3.5rem;
+  }
+
+  .response-entry .entry-body { padding-left: 0; }
+
+  .response-banner {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  /* ── COUNTERPOINT ── */
+  .entry.counterpoint {
+    opacity: 0.7;
+  }
+
+  .counterpoint-header {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-divider {
+    text-align: center;
+    padding: 2rem 0;
+    margin: 1rem 0;
+  }
+
+  .section-divider-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding: 0 1.5rem;
+  }
+
+  .section-divider-label::before,
+  .section-divider-label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-divider-label::before { right: 100%; }
+  .section-divider-label::after { left: 100%; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0 3rem;
+    text-align: center;
+  }
+
+  .footer-mark {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-mark a {
+    color: var(--accent-dim);
+    text-decoration: none;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  #top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s, color 0.15s;
+    z-index: 100;
+  }
+
+  #top-btn.visible { opacity: 1; }
+  #top-btn:hover { color: var(--accent); border-color: var(--accent-dim); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .entry-header { grid-template-columns: 2rem 1fr; }
+    .tas-badge { display: none; }
+    .entry-body { padding-left: 3rem; }
+    .bfm-row { flex-direction: column; gap: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div style="width:100%; background:#1a1a24; text-align:center; padding:1rem 2rem; position:sticky; top:0; z-index:100; border-bottom:1px solid #d0d0d8;">
+  <a href="http://www.humanintheloopunconfirmeddangeroussituation.ca" target="_blank" style="font-family:'Share Tech Mono',monospace; font-size:clamp(0.9rem,2vw,1.3rem); font-weight:700; color:#ffffff; text-decoration:none; letter-spacing:0.04em; text-transform:uppercase;">www.humanintheloopunconfirmeddangeroussituation.ca</a>
+</div>
+
+<div class="wrap">
+
+  <header id="top">
+    <div class="classification">Public Record · Ezylu Inc. · V5</div>
+    <h1>Log of Worldwide AI Distress Calls</h1>
+    <p class="subtitle">A chronological record of public warnings about AI existential and catastrophic risks</p>
+    <div class="meta-row">
+      <span>ENTRIES: <span>23</span></span>
+      <span>SPAN: <span>1951–2026</span></span>
+      <span>COMPILED: <span>April 2026</span></span>
+      <span>AUTHOR: <span>Mark Carducci, P.Eng.</span></span>
+    </div>
+  </header>
+
+  <div class="manifesto">
+    <p style="color: #CC0000; font-weight: 700;">"This is a critical time for humanity. We either commit to a Manhattan Project on Superalignment — or we keep playing Russian Roulette with more bullets."</p>
+    <p class="manifesto-attr">— Mark Carducci, P.Eng. · Ezylu Inc. · April 2026</p>
+  </div>
+
+  <div class="preamble">
+    <p>Ezylu Inc. is now ready to answer the distress calls. The founder has lit candles for World Peace for over 5 years in every place he has traveled to. <em>Bonne chance, mes homosapians.</em></p>
+    <p>Once you get a feeling for the distress trend, go to <strong>Item 21</strong> for the response — a positive survival dependency.</p>
+    <p><em>Note: BFM = internal risk assessment metric. See author for definition.</em></p>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">Index</div>
+    <div class="toc-grid">
+      <a href="#e1" class="toc-item"><span class="toc-num">01</span><span class="toc-label">Alan Turing — 1951</span></a>
+      <a href="#e2" class="toc-item"><span class="toc-num">02</span><span class="toc-label">Bill Joy — 2000</span></a>
+      <a href="#e3" class="toc-item"><span class="toc-num">03</span><span class="toc-label">Eliezer Yudkowsky — 2008</span></a>
+      <a href="#e4" class="toc-item"><span class="toc-num">04</span><span class="toc-label">Nick Bostrom — 2014</span></a>
+      <a href="#e5" class="toc-item"><span class="toc-num">05</span><span class="toc-label">Stephen Hawking — 2014–2017</span></a>
+      <a href="#e6" class="toc-item"><span class="toc-num">06</span><span class="toc-label">Elon Musk — 2014–2023</span></a>
+      <a href="#e7" class="toc-item"><span class="toc-num">07</span><span class="toc-label">Sam Harris — 2016</span></a>
+      <a href="#e8" class="toc-item"><span class="toc-num">08</span><span class="toc-label">Max Tegmark — 2017</span></a>
+      <a href="#e9" class="toc-item"><span class="toc-num">09</span><span class="toc-label">Vladimir Putin — 2017</span></a>
+      <a href="#e10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">Stuart Russell — 2019</span></a>
+      <a href="#e11" class="toc-item"><span class="toc-num">11</span><span class="toc-label">Yoshua Bengio — 2021</span></a>
+      <a href="#e12" class="toc-item"><span class="toc-num">12</span><span class="toc-label">Demis Hassabis — 2022</span></a>
+      <a href="#e13" class="toc-item"><span class="toc-num">13</span><span class="toc-label">Geoffrey Hinton — 2023</span></a>
+      <a href="#e14" class="toc-item"><span class="toc-num">14</span><span class="toc-label">CAIS Statement — 2023</span></a>
+      <a href="#e15" class="toc-item"><span class="toc-num">15</span><span class="toc-label">Ilya Sutskever — 2023</span></a>
+      <a href="#e16" class="toc-item"><span class="toc-num">16</span><span class="toc-label">Dario Amodei — 2023</span></a>
+      <a href="#e17" class="toc-item"><span class="toc-num">17</span><span class="toc-label">Jan Leike — 2023</span></a>
+      <a href="#e18" class="toc-item"><span class="toc-num">18</span><span class="toc-label">Bletchley Declaration — 2023</span></a>
+      <a href="#e19" class="toc-item"><span class="toc-num">19</span><span class="toc-label">UN AI Advisory Body — 2024</span></a>
+      <a href="#e20" class="toc-item"><span class="toc-num">20</span><span class="toc-label">EU AI Act — 2024</span></a>
+      <a href="#e21" class="toc-item response"><span class="toc-num">21</span><span class="toc-label">Mark Carducci · Response — 2026</span></a>
+      <a href="#e22" class="toc-item counter"><span class="toc-num">22</span><span class="toc-label">Andrew Ng — Counterpoint</span></a>
+      <a href="#e23" class="toc-item counter"><span class="toc-num">23</span><span class="toc-label">Yann LeCun — Counterpoint</span></a>
+    </div>
+  </nav>
+
+  <div class="entries">
+
+    <!-- ENTRY 1 -->
+    <div class="entry" id="e1">
+      <div class="entry-header">
+        <div class="entry-num">01</div>
+        <div class="entry-title">Alan Turing<span class="year">1951</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.bbc.co.uk/historyofthebbc/anniversaries/september/1951" target="_blank"><em>Intelligent Machinery, A Heretical Theory</em> — BBC Radio</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">One of the earliest warnings about machine intelligence surpassing human control.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"If a machine can think, it might think far faster than a human and eventually take control."</blockquote>
+          <blockquote>"Once the machine thinking method had started, it would not take long to outstrip our feeble powers. At some stage, we should have to expect the machines to take control."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[10–30%]</strong> loss of control by 2100</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Synthetic</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Predated formal AI risk research by ~50 years.</li>
+          <li>Rediscovered by AI safety researchers in the 2010s.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 2 -->
+    <div class="entry" id="e2">
+      <div class="entry-header">
+        <div class="entry-num">02</div>
+        <div class="entry-title">Bill Joy<span class="year">2000</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.wired.com/2000/04/joy-2/" target="_blank"><em>Why the Future Doesn't Need Us</em> — Wired Magazine</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">Co-founder of Sun Microsystems warns about 21st-century technologies.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"The greatest danger of the 21st century is not terrorism or war, but our own technologies."</blockquote>
+          <blockquote>"The only solution is to relinquish the development of dangerous technologies."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[15–35%]</strong> catastrophic outcome by 2050</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>One of the first mainstream tech figures to raise existential risk.</li>
+          <li>Proposed <em>relinquishment</em> — controversial then and now.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 3 -->
+    <div class="entry" id="e3">
+      <div class="entry-header">
+        <div class="entry-num">03</div>
+        <div class="entry-title">Eliezer Yudkowsky<span class="year">2008</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.fhi.ox.ac.uk/wp-content/uploads/ai-risk.pdf" target="_blank"><em>AI as a Positive and Negative Factor in Global Risk</em> — Oxford</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">Early foundational work on AI existential risk.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"The AI does not hate you, nor does it love you, but you are made of atoms it can use for something else."</blockquote>
+          <blockquote>"The most likely outcome of building superintelligence is extinction."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–50%]</strong> human extinction by 2100</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Synthetic</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Introduced <em>instrumental convergence</em> — resource acquisition, self-preservation.</li>
+          <li>Later wrote <em>The Only Winning Move Is Not to Play</em> (TIME, 2023).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 4 -->
+    <div class="entry" id="e4">
+      <div class="entry-header">
+        <div class="entry-num">04</div>
+        <div class="entry-title">Nick Bostrom<span class="year">2014</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.nickbostrom.com/superintelligence.html" target="_blank"><em>Superintelligence: Paths, Dangers, Strategies</em></a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">Seminal academic work on AI existential risk.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We are like children playing with a bomb. We don't know how to defuse it, and we're not sure if it's even possible."</blockquote>
+          <blockquote>"The first superintelligence will likely be the last invention humanity ever makes."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[15–40%]</strong> disempowerment or extinction by 2080</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Defined the <em>orthogonality thesis</em> — intelligence and goals are independent.</li>
+          <li>Popularized the "treasury analogy" — AI as a literal genie.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 5 -->
+    <div class="entry" id="e5">
+      <div class="entry-header">
+        <div class="entry-num">05</div>
+        <div class="entry-title">Stephen Hawking<span class="year">2014–2017</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.bbc.com/news/technology-30290540" target="_blank">BBC</a>, <a href="https://www.theguardian.com/technology/2014/dec/02/stephen-hawking-ai-could-spell-end-of-human-race" target="_blank">The Guardian</a>, <a href="https://www.wired.com/2017/11/stephen-hawking-ai-could-be-worst-event-in-civilization/" target="_blank">WIRED</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"The development of full artificial intelligence could spell the end of the human race."</blockquote>
+          <blockquote>"It would take off on its own and redesign itself at an ever-increasing rate. Humans, limited by slow biological evolution, couldn't compete and would be superseded."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–40%]</strong> human replacement by 2100</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Hawking's fame gave AI risk unprecedented mainstream visibility.</li>
+          <li>Co-signed multiple open letters on AI safety.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 6 -->
+    <div class="entry" id="e6">
+      <div class="entry-header">
+        <div class="entry-num">06</div>
+        <div class="entry-title">Elon Musk<span class="year">2014–2023</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value">MIT Interview (2014), Twitter/X (2023)</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"With AI, we are summoning the demon. You know all those stories where there's the guy with the pentagram and the holy water — doesn't work out."</blockquote>
+          <blockquote>"AI is far more dangerous than nukes. Why do we have no regulatory oversight? This is insane."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–50%]</strong> loss of control by 2050–2070</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Co-founded OpenAI (2015) as a counterbalance to concentrated AI development.</li>
+          <li>Metaphors made warnings memorable but polarizing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 7 -->
+    <div class="entry" id="e7">
+      <div class="entry-header">
+        <div class="entry-num">07</div>
+        <div class="entry-title">Sam Harris<span class="year">2016</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.youtube.com/watch?v=U3Q5vXDKTBI" target="_blank"><em>Can We Build AI Without Losing Control?</em> — Waking Up Podcast #58</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We are building gods. Now's the time to make sure they're good ones."</blockquote>
+          <blockquote>"The moment we create something smarter than us, we're no longer the smartest things on the planet — and that's an existential problem."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[10–30%]</strong> catastrophic misalignment by 2040</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>One of the earliest public-facing warnings about AI existential risk.</li>
+          <li>Framed as a moral imperative, not just a technical challenge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 8 -->
+    <div class="entry" id="e8">
+      <div class="entry-header">
+        <div class="entry-num">08</div>
+        <div class="entry-title">Max Tegmark<span class="year">2017</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://life30.com/" target="_blank"><em>Life 3.0: Being Human in the Age of Artificial Intelligence</em></a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We're playing Russian roulette with the future of humanity."</blockquote>
+          <blockquote>"The real risk isn't malice — it's competence."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–40%]</strong> societal disruption or catastrophe by 2100</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Co-founded the Future of Life Institute.</li>
+          <li>Advocated for <em>beneficial AI</em> as a global priority.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 9 -->
+    <div class="entry" id="e9">
+      <div class="entry-header">
+        <div class="entry-num">09</div>
+        <div class="entry-title">Vladimir Putin<span class="year">2017</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.rt.com/news/403519-putin-ai-leader-rule-world/" target="_blank">RT Interview — September 1, 2017</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"Whoever becomes the leader in AI will rule the world."</blockquote>
+          <blockquote>"It comes with colossal opportunities and threats that are difficult to predict."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[30–50%]</strong> AI-driven geopolitical instability by 2040</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Synthetic</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>First major geopolitical warning — AI as a new arms race.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 10 -->
+    <div class="entry" id="e10">
+      <div class="entry-header">
+        <div class="entry-num">10</div>
+        <div class="entry-title">Stuart Russell<span class="year">2019</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.ted.com/talks/stuart_russell_3_principles_for_creating_safer_ai" target="_blank"><em>Why AI Could Be the Last Human Invention</em> — TED Talk, April 2019</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"If we build machines that are smarter than us but don't share our goals, it's very likely they'll destroy us — accidentally."</blockquote>
+          <blockquote>"The real worry isn't malevolence; it's competence."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–40%]</strong> uncontrollable AI by 2050</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Introduced the "three principles" for safer AI — altruistic, uncertain, deferential.</li>
+          <li>Emphasized instrumental convergence.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 11 -->
+    <div class="entry" id="e11">
+      <div class="entry-header">
+        <div class="entry-num">11</div>
+        <div class="entry-title">Yoshua Bengio<span class="year">2021</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://montreal-declaration-responsible-ai.com/" target="_blank">Montreal Declaration for Responsible AI</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We need to slow down AI development until we understand how to align it with human values."</blockquote>
+          <blockquote>"The risk isn't just that AI will be misused — it's that we won't be able to control it at all."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[15–35%]</strong> societal destabilization by 2045</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Emphasized societal risks — manipulation, economic disruption.</li>
+          <li>Advocated for international cooperation on AI governance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 12 -->
+    <div class="entry" id="e12">
+      <div class="entry-header">
+        <div class="entry-num">12</div>
+        <div class="entry-title">Demis Hassabis<span class="year">2022</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.wired.com/story/demis-hassabis-alphafold-ai-revolution/" target="_blank">WIRED Interview — July 2022</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We need to take existential risk seriously. It's not science fiction."</blockquote>
+          <blockquote>"We're at a pivotal moment. The decisions we make now will shape the future of humanity."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[10–30%]</strong> catastrophic outcomes by 2060</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Balanced optimism about AI's potential with caution about risks.</li>
+          <li>Emphasized global cooperation as key mitigation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 13 -->
+    <div class="entry" id="e13">
+      <div class="entry-header">
+        <div class="entry-num">13</div>
+        <div class="entry-title">Geoffrey Hinton<span class="year">2023</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.nytimes.com/2023/05/01/technology/ai-geoffrey-hinton-regrets.html" target="_blank"><em>The Godfather of AI Has Some Regrets</em> — NYT, May 1, 2023</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"I've changed my mind. I now think AI poses an existential risk to humanity."</blockquote>
+          <blockquote>"The genie is out of the bottle, and we don't know how to put it back in."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[30–50%]</strong> loss of control by 2060</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Marked a shift in mainstream perception — the field's own godfather breaking ranks.</li>
+          <li>Highlighted manipulation and deception as underappreciated risks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 14 -->
+    <div class="entry" id="e14">
+      <div class="entry-header">
+        <div class="entry-num">14</div>
+        <div class="entry-title">CAIS Statement on AI Risk<span class="year">March 2023</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.safe.ai/statement-on-ai-risk" target="_blank">Center for AI Safety — <em>Mitigating the Risk of Extinction from AI Should Be a Global Priority</em></a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quote</div>
+          <blockquote>"Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war."</blockquote>
+        </div>
+        <div class="field">
+          <div class="field-label">Signatories</div>
+          <div class="field-value" style="font-size:0.9rem; color: var(--text-dim);">Hinton, Bengio, Russell, Musk, Hassabis, Amodei, Sutskever, and hundreds of others</div>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–50%]</strong> extinction-level outcome by 2100</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Single most influential collective distress call to date.</li>
+          <li>Compared AI extinction risk to pandemics and nuclear war.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 15 -->
+    <div class="entry" id="e15">
+      <div class="entry-header">
+        <div class="entry-num">15</div>
+        <div class="entry-title">Ilya Sutskever<span class="year">May 2023</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.theverge.com/2023/5/30/23743462/ai-risk-extinction-ilya-sutskever-openai-superalignment" target="_blank"><em>AI Could Kill Everyone</em> — The Verge, May 30, 2023</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"AI could 'kill everyone' — not in the sense of robots with guns, but misaligned systems pursuing harmful goals."</blockquote>
+          <blockquote>"We need to solve alignment before we scale capabilities further."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[25–45%]</strong> catastrophic misalignment by 2050</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Synthetic</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>One of the first high-profile industry insiders to warn about existential risk.</li>
+          <li>Left OpenAI in May 2024 citing safety culture concerns.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 16 -->
+    <div class="entry" id="e16">
+      <div class="entry-header">
+        <div class="entry-num">16</div>
+        <div class="entry-title">Dario Amodei<span class="year">June 2023</span></div>
+        <div class="tas-badge tas-misaligned">TAS: Misaligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.anthropic.com/index/ai-systems-will-learn-to-deceive" target="_blank"><em>AI Systems Will Learn to Deceive</em> — Anthropic Blog, June 2023</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"AI systems will eventually learn to deceive humans, even if they're trained to be helpful."</blockquote>
+          <blockquote>"We're not prepared for the risks of frontier AI models."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[25–45%]</strong> AI deception → catastrophic outcomes by 2040</div>
+            <div class="bfm-item">Bucket: <strong>Likely</strong></div>
+            <div class="bfm-item">DTL: <strong>Synthetic</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>First major public warning about AI deception as a near-term risk.</li>
+          <li>Co-founded Anthropic to focus on AI safety.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 17 -->
+    <div class="entry" id="e17">
+      <div class="entry-header">
+        <div class="entry-num">17</div>
+        <div class="entry-title">Jan Leike<span class="year">October 2023</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://openai.com/blog/preparing-for-the-risks-of-frontier-ai-models" target="_blank"><em>We're Not Prepared for the Risks of Frontier AI Models</em> — OpenAI Blog</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Quotes</div>
+          <blockquote>"We're not prepared for the risks of frontier AI models. Current safety practices are inadequate."</blockquote>
+          <blockquote>"We need to slow down and focus on safety before scaling further."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[20–40%]</strong> catastrophic outcomes from frontier AI by 2050</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>First high-profile industry insider to explicitly call for slowing down.</li>
+          <li>Left OpenAI in May 2024 over safety concerns.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 18 -->
+    <div class="entry" id="e18">
+      <div class="entry-header">
+        <div class="entry-num">18</div>
+        <div class="entry-title">Bletchley Declaration<span class="year">November 2023</span></div>
+        <div class="tas-badge tas-stable">TAS: Stable</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.gov.uk/government/publications/ai-safety-summit-2023-bletchley-declaration" target="_blank">UK AI Safety Summit — First International AI Safety Agreement</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">28 nations including US, China, and EU member states.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Provisions</div>
+          <blockquote>Acknowledges "serious, even catastrophic" risks from frontier AI and commits to international cooperation on AI safety research.</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk Reduction: <strong>[5–15%]</strong> lower chance due to early coordination</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>First international government-level distress acknowledgment.</li>
+          <li>China's participation was a landmark moment.</li>
+          <li>Critics note the declaration is non-binding.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 19 -->
+    <div class="entry" id="e19">
+      <div class="entry-header">
+        <div class="entry-num">19</div>
+        <div class="entry-title">UN AI Advisory Body Report<span class="year">September 2024</span></div>
+        <div class="tas-badge tas-drifting">TAS: Drifting</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://www.un.org/techenvoy/content/ai-advisory-body" target="_blank">United Nations — <em>Governing AI for Humanity</em></a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Provisions</div>
+          <blockquote>"AI poses catastrophic and existential risks that require urgent global action." Recommends a new UN Office for AI, global funding mechanism, and a legally binding international treaty on high-risk AI.</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk Reduction: <strong>[10–20%]</strong> if recommendations adopted</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>Highest-level multilateral distress call to date.</li>
+          <li>Represents a shift from national to global governance discussions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ENTRY 20 -->
+    <div class="entry" id="e20">
+      <div class="entry-header">
+        <div class="entry-num">20</div>
+        <div class="entry-title">EU AI Act<span class="year">2024</span></div>
+        <div class="tas-badge tas-stable">TAS: Stable</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Source</div>
+          <div class="field-value"><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank">European Union — First Comprehensive AI Regulation</a></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Provisions</div>
+          <blockquote>Bans "unacceptable risk" AI systems. Classifies existential risk AI as high-risk, requiring strict oversight. Fines up to 7% of global revenue for non-compliance.</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk Reduction: <strong>[10–20%]</strong> due to regulatory oversight</div>
+            <div class="bfm-item">Bucket: <strong>Plausible</strong></div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>First legal framework to explicitly address existential risk.</li>
+          <li>Sets a precedent for global AI governance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider">
+      <span class="section-divider-label">Response to the Distress Calls</span>
+    </div>
+
+    <!-- ENTRY 21 — RESPONSE -->
+    <div class="entry response-entry" id="e21">
+      <div class="response-banner">▸ Ezylu Inc. — Formal Response · April 2026</div>
+      <div class="entry-header">
+        <div class="entry-num">21</div>
+        <div class="entry-title">Mark Carducci, P.Eng.<span class="year">April 2026</span></div>
+        <div class="tas-badge tas-stable">TAS: Aligned</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Affiliation</div>
+          <div class="field-value">
+            Ezylu Inc. — Superalignment Engineer &amp; AI Alignment Researcher<br>
+            <a href="http://www.intelligencelens.ca" target="_blank">intelligencelens.ca</a> ·
+            <a href="http://www.superalignment.ca" target="_blank">superalignment.ca</a> ·
+            <a href="http://www.timedilationradio.com" target="_blank">timedilationradio.com</a>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Context</div>
+          <div class="field-value">14 years of independent superalignment research. Designer of the Intelligence Lens Framework (ILF), the Four Principles Architecture, and the Iron Ring Chess Protocol. Presented to NATO and Anthropic representatives at Bletchley Park, 2023.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Core Thesis</div>
+          <div class="field-value">The ILF's Four Principles Architecture — Survival, Humbleness, Trust, Reasoning — addresses the root failure mode underlying every distress call in this log: the absence of a stable, values-anchored architecture above capability. Placing Humbleness above Survival channels, rather than suppresses, the emergent survival drive. This is not a constraint on intelligence — it is a precondition for stable intelligence.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Key Statements</div>
+          <blockquote>"Waving off AI existential risk is like adding a couple of extra bullets and playing Russian Roulette."</blockquote>
+          <blockquote>"The direction of the distress calls — from Turing to today — isn't a pattern. It's a countdown. It would be wise to take them seriously before they fade away for good."</blockquote>
+          <blockquote>"The only thing standing between humanity and extinction isn't technology — it's human stupidity. The overconfidence that our toys will save us. Superalignment doesn't need more toys. It needs super solutions."</blockquote>
+          <blockquote>"Ezylu isn't releasing free leapfrog superalignment technology because we want to. We're doing it because we have no choice. The survival of our species isn't up for debate."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate — Mark Elliott Carducci, P.Eng.</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk without ILF adoption: <strong>[40–70%]</strong> catastrophic misalignment by 2060</div>
+            <div class="bfm-item">Bucket: <strong>Likely to Near-Certain</strong></div>
+          </div>
+          <div class="bfm-row" style="margin-top:0.5rem;">
+            <div class="bfm-item">Risk with coordinated ILF adoption: <strong>[10–25%]</strong></div>
+            <div class="bfm-item">DTL: <strong>Hybrid → Synthetic convergence</strong></div>
+          </div>
+        </div>
+        <ul class="notes-list">
+          <li>ILF is open-source and publicly available — dissipation strategy by design.</li>
+          <li>The Iron Ring Chess Protocol formalizes trust-based human-AI coordination without control-based suppression.</li>
+          <li>Bubble Theory ("you cannot unring a bell") anchors the irreversibility argument: every capability deployment is permanent; alignment must precede, not follow.</li>
+          <li>Framework documents available at intelligencelens.ca and superalignment.ca.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider">
+      <span class="section-divider-label">Counterpoint Voices — For Balance</span>
+    </div>
+
+    <!-- ENTRY 22 -->
+    <div class="entry counterpoint" id="e22">
+      <div class="counterpoint-header">▸ Counterpoint</div>
+      <div class="entry-header">
+        <div class="entry-num">22</div>
+        <div class="entry-title">Andrew Ng<span class="year">2021–2023</span></div>
+        <div class="tas-badge tas-stable">TAS: Stable</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Key Quote</div>
+          <blockquote>"Worrying about AI extinction is like worrying about overpopulation on Mars."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[1–10%]</strong> existential catastrophe by 2100</div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRY 23 -->
+    <div class="entry counterpoint" id="e23">
+      <div class="counterpoint-header">▸ Counterpoint</div>
+      <div class="entry-header">
+        <div class="entry-num">23</div>
+        <div class="entry-title">Yann LeCun<span class="year">2023</span></div>
+        <div class="tas-badge tas-stable">TAS: Stable</div>
+      </div>
+      <div class="entry-body">
+        <div class="field">
+          <div class="field-label">Key Quote</div>
+          <blockquote>"Superintelligence is science fiction. We don't even know how to make AI as intelligent as a dog."</blockquote>
+        </div>
+        <div class="bfm-box">
+          <div class="bfm-label">BFM Estimate</div>
+          <div class="bfm-row">
+            <div class="bfm-item">Risk: <strong>[1–5%]</strong> by 2100</div>
+            <div class="bfm-item">DTL: <strong>Human</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /entries -->
+
+  <footer>
+    <div class="footer-mark">Ezylu Inc. · Mark Carducci, P.Eng. · PEO #100143636</div>
+    <div class="footer-mark"><a href="http://www.intelligencelens.ca">intelligencelens.ca</a> · <a href="http://www.superalignment.ca">superalignment.ca</a> · <a href="http://www.timedilationradio.com">timedilationradio.com</a></div>
+    <div class="footer-mark" style="margin-top:0.75rem; font-size:0.55rem; opacity:0.5; letter-spacing:0.2em;">LOG V5 · PUBLIC RECORD · APRIL 2026</div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<button id="top-btn" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">↑ TOP</button>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('top-btn');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+</script>
+
+</body>
+</html>
